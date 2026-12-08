@@ -7,6 +7,33 @@
 </p>
 <p align="center"><a href="#implementation-status"><img alt="Explore" src="https://img.shields.io/badge/EXPLORE-SYSTEM-0f766e?style=for-the-badge"></a> <a href="#project-navigation"><img alt="Source" src="https://img.shields.io/badge/BROWSE-SOURCE-2563eb?style=for-the-badge"></a> <a href="https://github.com/VamshiKrishnaMacha/hospital-patient-flow-analytics/issues"><img alt="Issues" src="https://img.shields.io/badge/OPEN-ISSUES-334155?style=for-the-badge"></a></p>
 
+## From problem to solution
+
+<p align="center"><img src="assets/cinematic-storyboard.svg" width="100%" alt="Make streaming data quality visible. — visual explanation of the problem, mechanism and output"></p>
+
+### The problem
+
+Streaming healthcare-style data can contain invalid attributes and impossible event timestamps. A data pipeline needs realistic test inputs before downstream quality controls can be validated.
+
+### The solution
+
+The Python prototype creates fictional patient events, deliberately introduces two independent error scenarios and publishes JSON using a Kafka producer configured for Azure Event Hubs. It provides synthetic inputs, not real patient monitoring.
+
+### Understand the mechanism
+
+| Stage | Implementation and interpretation |
+|---|---|
+| **Schema** | Synthetic UUID, age, department, hospital, bed and admission/discharge timestamps. |
+| **Perturbation** | Configured 5% invalid-age and 5% future-admission probabilities. |
+| **Transport** | KafkaProducer with SASL_SSL and JSON value serialization; approximately one-second loop sleep. |
+| **Boundary** | Downstream consumers, dashboards, watermarks, schema enforcement and dead-letter routing are proposed extensions, not implemented claims. |
+
+<p align="center"><a href="simulator/patient_flow_generator.py"><img alt="Simulator source" src="https://img.shields.io/badge/Simulator%20source-0f766e?style=for-the-badge"></a> <a href="#implementation-status"><img alt="Implementation status" src="https://img.shields.io/badge/Implementation%20status-315ca8?style=for-the-badge"></a> <a href="#project-navigation"><img alt="Repository map" src="https://img.shields.io/badge/Repository%20map-334155?style=for-the-badge"></a></p>
+
+*Illustration contains fictional event examples and no patient data.*
+
+---
+
 ## Engineering case study
 
 <p align="center"><img src="docs/capability-map.svg" alt="Synthetic Healthcare Event Streaming capability map" width="100%"></p>
