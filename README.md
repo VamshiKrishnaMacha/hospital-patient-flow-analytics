@@ -7,6 +7,31 @@
 </p>
 <p align="center"><a href="#implementation-status"><img alt="Explore" src="https://img.shields.io/badge/EXPLORE-SYSTEM-0f766e?style=for-the-badge"></a> <a href="#project-navigation"><img alt="Source" src="https://img.shields.io/badge/BROWSE-SOURCE-2563eb?style=for-the-badge"></a> <a href="https://github.com/VamshiKrishnaMacha/hospital-patient-flow-analytics/issues"><img alt="Issues" src="https://img.shields.io/badge/OPEN-ISSUES-334155?style=for-the-badge"></a></p>
 
+## Engineering case study
+
+<p align="center"><img src="docs/capability-map.svg" alt="Synthetic Healthcare Event Streaming capability map" width="100%"></p>
+
+An event generator designed to exercise streaming ingestion and data-quality scenarios without real patient records. It publishes fictional admission and discharge events through the Kafka-compatible Azure Event Hubs endpoint.
+
+### Implementation evidence
+
+| Competency | Repository evidence |
+|---|---|
+| **Data contract** | Patient UUID, synthetic demographics, department, hospital, bed and admission/discharge timestamps. |
+| **Event generation** | One-second sleep between events; random identifiers and configured ranges. |
+| **Data-quality scenarios** | Independent anomaly injection for age and future admission timestamps. |
+| **Transport** | KafkaProducer with JSON serialization, SASL_SSL and PLAIN authentication configuration. |
+
+### Validation and engineering roadmap
+
+This is a producer prototype; no consumer, stream processing job, warehouse, dashboard or deployment is verified. Future work: schema registry, event-time validation, watermarking, dead-letter routing, idempotent ingestion, monitoring, occupancy reconciliation and synthetic-data privacy checks.
+
+### Technical competencies and search keywords
+
+Event-Driven Architecture, Streaming Data Engineering, Kafka Producer, Azure Event Hubs, JSON Serialization, SASL_SSL, Event Schema, Synthetic Data Generation, Data Quality, Anomaly Injection, Healthcare Analytics, Python, Distributed Messaging.
+
+---
+
 ## Implementation status
 
 **Simulator prototype** — the existing implementation generates fictional patient events and publishes JSON using a Kafka producer configured for Azure Event Hubs. Downstream analytics, dashboards and cloud infrastructure are not included in the current repository.
